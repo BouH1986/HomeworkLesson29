@@ -20,7 +20,7 @@ public class Main {
             for (String str : texts) {
                 if (palindrome(str) && !identicalLetters(str)) {
                     incrementCounter(str);
-                    System.out.println("first=" + str);
+                    //System.out.println("first=" + str);
                 }
             }
         });
@@ -29,7 +29,7 @@ public class Main {
             for (String str : texts) {
                 if (identicalLetters(str)) {
                     incrementCounter(str);
-                    System.out.println("second=" + str);
+                    //System.out.println("second=" + str);
                 }
             }
         });
@@ -38,7 +38,7 @@ public class Main {
             for (String str : texts) {
                 if (ascendingOrder(str) && !palindrome(str)) {
                     incrementCounter(str);
-                    System.out.println("third=" + str);
+                    //System.out.println("third=" + str);
                 }
             }
         });
