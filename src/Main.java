@@ -1,7 +1,6 @@
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
 
-
 public class Main {
 
     public static AtomicInteger threeLetters = new AtomicInteger(0);
@@ -19,19 +18,28 @@ public class Main {
 
         Thread threadPalindrome = new Thread(() -> {
             for (String str : texts) {
-                palindrome(str);
+                if (palindrome(str)&&!identicalLetters(str)) {
+                    incrementCounter(str);
+                    System.out.println("first="+str);
+                }
             }
         });
 
         Thread threadIdenticalLetters = new Thread(() -> {
             for (String str : texts) {
-                identicalLetters(str);
+                if (identicalLetters(str)) {
+                    incrementCounter(str);
+                    System.out.println("second="+str);
+                }
             }
         });
 
         Thread threadAscendingOrder = new Thread(() -> {
             for (String str : texts) {
-                ascendingOrder(str);
+                if (ascendingOrder(str) && !palindrome(str)) {
+                    incrementCounter(str);
+                    System.out.println("third="+str);
+                }
             }
         });
 
@@ -57,31 +65,31 @@ public class Main {
         return text.toString();
     }
 
-    static void palindrome(String str) {
+    static boolean palindrome(String str) {
         for (int i = 0; i < str.length() / 2; i++) {
             if (str.charAt(i) != str.charAt(str.length() - 1 - i)) {
-                return;
+                return false;
             }
         }
-        incrementCounter(str);
+        return true;
     }
 
-    static void identicalLetters(String str) {
+    static boolean identicalLetters(String str) {
         for (int i = 1; i < str.length(); i++) {
             if (str.charAt(0) != str.charAt(i)) {
-                return;
+                return false;
             }
         }
-        incrementCounter(str);
+        return true;
     }
 
-    static void ascendingOrder(String str) {
+    static boolean ascendingOrder(String str) {
         for (int i = 1; i < str.length(); i++) {
             if (str.charAt(i - 1) > str.charAt(i)) {
-                return;
+                return false;
             }
         }
-        incrementCounter(str);
+        return true;
     }
 
     static void incrementCounter(String str) {
